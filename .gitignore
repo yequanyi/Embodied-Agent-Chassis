@@ -1,0 +1,14 @@
+# 忽略 Python 缓存和虚拟环境
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# 忽略巨大的视觉模型权重文件
+*.pt
+*.pth
+*.onnx
+
+# 忽略 IDE 的配置文件
+.vscode/
+.idea/

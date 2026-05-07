@@ -1,0 +1,574 @@
+[2026-01-28 21:07:10.003] [2258] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-01-28 21:07:10.016] [2258] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-01-28 21:07:10.016] [2258] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-01-28 21:07:10.016] [2258] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-01-28 21:07:10.027] [2258] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-01-28 21:07:10.027] [2258] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-01-28 21:07:10.052] [2258] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 29.861236 milliseconds
+[2026-01-28 21:07:10.052] [2258] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 30.126514 milliseconds
+[2026-01-28 21:07:11.905] [2258] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.521927 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-01-28 21:07:11.905] [2258] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.590741 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-01-28 21:07:11.905] [2258] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-01-28 21:07:11.905] [2258] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-01-28 21:07:11.905] [2258] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-01-28 21:07:11.905] [2258] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-01-28 21:07:11.905] [2258] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-01-28 21:07:11.905] [2258] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-01-28 21:07:11.906] [2258] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-01-28 21:07:11.906] [2258] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-01-28 21:07:11.906] [2258] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-01-28 21:07:11.906] [2258] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-01-28 21:07:11.906] [2258] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-01-28 21:07:11.906] [2258] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-01-28 21:07:11.906] [2258] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-01-28 21:07:11.906] [2258] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-01-28 21:07:11.906] [2258] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-01-28 21:10:17.546] [2284] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-01-28 21:10:17.546] [2284] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-01-28 21:10:17.546] [2284] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read0yolov8s_320/activation1 was aborted!
+[2026-01-28 21:10:17.546] [2285] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl0yolov8s_320/activation1!
+[2026-01-28 21:10:17.546] [2284] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read0yolov8s_320/activation1 is not running anymore, exiting..
+[2026-01-28 21:10:17.546] [2258] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read0yolov8s_320/activation1 has 0 frames in his Queue on destruction
+[2026-01-28 21:10:17.546] [2285] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl0yolov8s_320/activation1 is not running anymore, exiting..
+[2026-01-28 21:10:17.546] [2258] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl0yolov8s_320/activation1 has 0 frames in his Queue on destruction
+[2026-01-28 21:10:17.546] [2286] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-01-28 21:10:17.546] [2286] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-01-28 21:10:17.546] [2286] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read2yolov8s_320/concat14 was aborted!
+[2026-01-28 21:10:17.546] [2287] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl2yolov8s_320/concat14!
+[2026-01-28 21:10:17.547] [2286] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read2yolov8s_320/concat14 is not running anymore, exiting..
+[2026-01-28 21:10:17.547] [2258] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read2yolov8s_320/concat14 has 0 frames in his Queue on destruction
+[2026-01-28 21:10:17.547] [2287] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl2yolov8s_320/concat14 is not running anymore, exiting..
+[2026-01-28 21:10:17.547] [2258] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl2yolov8s_320/concat14 has 0 frames in his Queue on destruction
+[2026-01-28 21:10:17.547] [2258] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.418853 ms
+[2026-01-28 21:10:17.547] [2258] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.431112 ms
+[2026-01-28 21:10:22.413] [11305] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-01-28 21:10:22.424] [11305] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-01-28 21:10:22.424] [11305] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-01-28 21:10:22.424] [11305] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-01-28 21:10:22.436] [11305] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-01-28 21:10:22.436] [11305] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-01-28 21:10:22.459] [11305] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 28.260455 milliseconds
+[2026-01-28 21:10:22.459] [11305] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 28.546806 milliseconds
+[2026-01-28 21:10:22.548] [11305] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.467612 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.505741 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-01-28 21:10:22.549] [11305] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-01-28 21:12:07.492] [14389] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-01-28 21:12:07.504] [14389] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-01-28 21:12:07.505] [14389] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-01-28 21:12:07.505] [14389] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-01-28 21:12:07.517] [14389] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-01-28 21:12:07.517] [14389] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-01-28 21:12:07.540] [14389] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 28.8349 milliseconds
+[2026-01-28 21:12:07.540] [14389] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 29.165381 milliseconds
+[2026-01-28 21:12:07.636] [14389] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.375686 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-01-28 21:12:07.636] [14389] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.405205 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-01-28 21:12:07.637] [14389] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-01-28 21:13:19.969] [14405] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl0yolov8s_320/activation1!
+[2026-01-28 21:13:19.969] [14404] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-01-28 21:13:19.969] [14404] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-01-28 21:13:19.969] [14404] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read0yolov8s_320/activation1 was aborted!
+[2026-01-28 21:13:19.969] [14404] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read0yolov8s_320/activation1 is not running anymore, exiting..
+[2026-01-28 21:13:19.969] [14389] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read0yolov8s_320/activation1 has 0 frames in his Queue on destruction
+[2026-01-28 21:13:19.969] [14405] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl0yolov8s_320/activation1 is not running anymore, exiting..
+[2026-01-28 21:13:19.969] [14389] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl0yolov8s_320/activation1 has 0 frames in his Queue on destruction
+[2026-01-28 21:13:19.969] [14407] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl2yolov8s_320/concat14!
+[2026-01-28 21:13:19.970] [14406] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-01-28 21:13:19.970] [14406] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-01-28 21:13:19.970] [14406] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read2yolov8s_320/concat14 was aborted!
+[2026-01-28 21:13:19.970] [14406] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read2yolov8s_320/concat14 is not running anymore, exiting..
+[2026-01-28 21:13:19.970] [14389] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read2yolov8s_320/concat14 has 0 frames in his Queue on destruction
+[2026-01-28 21:13:19.970] [14407] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl2yolov8s_320/concat14 is not running anymore, exiting..
+[2026-01-28 21:13:19.970] [14389] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl2yolov8s_320/concat14 has 0 frames in his Queue on destruction
+[2026-01-28 21:13:19.971] [14389] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.702075 ms
+[2026-01-28 21:13:19.971] [14389] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.716186 ms
+[2026-01-29 14:49:07.284] [1900] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-01-29 14:49:07.306] [1900] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-01-29 14:49:07.306] [1900] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-01-29 14:49:07.307] [1900] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-01-29 14:49:07.513] [1900] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-01-29 14:49:07.513] [1900] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-01-29 14:49:07.535] [1900] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 33.454122 milliseconds
+[2026-01-29 14:49:07.536] [1900] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 34.131027 milliseconds
+[2026-01-29 14:49:09.439] [1900] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.333749 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-01-29 14:49:09.439] [1900] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.37208 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-01-29 14:49:09.440] [1900] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-01-29 14:49:09.441] [1900] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-01-29 14:49:09.441] [1900] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-01-29 14:49:09.441] [1900] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-01-29 14:49:09.442] [1900] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-01-29 14:49:09.442] [1900] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-01-29 14:49:09.442] [1900] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-01-29 14:49:09.442] [1900] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-01-29 14:49:09.442] [1900] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-01-29 14:49:09.442] [1900] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-01-29 14:49:09.443] [1900] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-01-29 14:49:09.443] [1900] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-01-29 14:49:09.446] [1900] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-01-29 14:49:09.447] [1900] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-01-29 14:49:09.447] [1900] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-01-29 14:52:37.379] [6489] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-01-29 14:52:37.392] [6489] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-01-29 14:52:37.392] [6489] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-01-29 14:52:37.392] [6489] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-01-29 14:52:37.403] [6489] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-01-29 14:52:37.403] [6489] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-01-29 14:52:37.426] [6489] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 28.402475 milliseconds
+[2026-01-29 14:52:37.426] [6489] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 28.681626 milliseconds
+[2026-01-29 14:52:37.515] [6489] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.312002 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-01-29 14:52:37.515] [6489] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.335908 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-01-29 14:52:37.515] [6489] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-01-29 14:52:37.515] [6489] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-01-29 14:52:37.515] [6489] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-01-29 14:52:37.515] [6489] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-01-29 14:52:37.516] [6489] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-01-29 14:52:37.516] [6489] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-01-29 14:52:37.516] [6489] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-01-29 14:52:37.516] [6489] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-01-29 14:52:37.516] [6489] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-01-29 14:52:37.516] [6489] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-01-29 14:52:37.516] [6489] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-01-29 14:52:37.516] [6489] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-01-29 14:52:37.516] [6489] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-01-29 14:52:37.516] [6489] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-01-29 14:52:37.516] [6489] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-22 21:01:33.704] [1896] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-22 21:01:33.716] [1896] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-22 21:01:33.716] [1896] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-22 21:01:33.716] [1896] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-22 21:01:33.916] [1896] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-22 21:01:33.916] [1896] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-22 21:01:33.940] [1896] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 35.240253 milliseconds
+[2026-03-22 21:01:33.940] [1896] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 35.886954 milliseconds
+[2026-03-22 21:01:35.604] [1896] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.320174 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-22 21:01:35.604] [1896] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.35121 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-22 21:01:35.606] [1896] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-22 21:01:35.606] [1896] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-22 21:01:35.606] [1896] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-22 21:01:35.606] [1896] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-22 21:01:35.607] [1896] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-22 21:01:35.607] [1896] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-22 21:01:35.607] [1896] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-22 21:01:35.607] [1896] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-22 21:01:35.607] [1896] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-22 21:01:35.607] [1896] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-22 21:01:35.607] [1896] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-22 21:01:35.607] [1896] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-22 21:01:35.608] [1896] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-22 21:01:35.608] [1896] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-03-22 21:01:35.608] [1896] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-22 21:05:40.889] [3104] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-22 21:05:40.901] [3104] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-22 21:05:40.901] [3104] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-22 21:05:40.901] [3104] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-22 21:05:40.914] [3104] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-22 21:05:40.914] [3104] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-22 21:05:40.940] [3104] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 33.285181 milliseconds
+[2026-03-22 21:05:40.940] [3104] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 33.576644 milliseconds
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.340057 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.368205 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-03-22 21:05:41.026] [3104] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-22 21:09:06.489] [4073] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-22 21:09:06.501] [4073] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-22 21:09:06.502] [4073] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-22 21:09:06.502] [4073] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-22 21:09:06.515] [4073] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-22 21:09:06.515] [4073] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-22 21:09:06.548] [4073] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 39.025791 milliseconds
+[2026-03-22 21:09:06.549] [4073] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 39.349104 milliseconds
+[2026-03-22 21:09:06.646] [4073] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.66918 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-22 21:09:06.646] [4073] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.69018 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-22 21:09:06.646] [4073] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-22 21:09:06.646] [4073] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-22 21:09:06.646] [4073] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-22 21:09:06.646] [4073] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-22 21:09:06.646] [4073] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-22 21:09:06.646] [4073] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-22 21:09:06.646] [4073] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-22 21:09:06.646] [4073] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-22 21:09:06.646] [4073] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-22 21:09:06.646] [4073] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-22 21:09:06.647] [4073] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-22 21:09:06.647] [4073] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-22 21:09:06.647] [4073] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-22 21:09:06.647] [4073] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-03-22 21:09:06.647] [4073] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-22 21:12:15.194] [1720] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-22 21:12:15.212] [1720] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-22 21:12:15.213] [1720] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-22 21:12:15.214] [1720] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-22 21:12:15.419] [1720] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-22 21:12:15.419] [1720] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-22 21:12:15.444] [1720] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 36.060055 milliseconds
+[2026-03-22 21:12:15.444] [1720] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 36.745444 milliseconds
+[2026-03-22 21:12:17.187] [1720] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.399037 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-22 21:12:17.187] [1720] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.432259 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-22 21:12:17.188] [1720] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-22 21:12:17.189] [1720] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-22 21:12:17.189] [1720] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-22 21:12:17.189] [1720] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-22 21:12:17.189] [1720] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-22 21:12:17.189] [1720] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-22 21:12:17.190] [1720] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-22 21:12:17.190] [1720] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-22 21:12:17.190] [1720] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-22 21:12:17.190] [1720] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-22 21:12:17.190] [1720] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-22 21:12:17.190] [1720] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-22 21:12:17.192] [1720] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-22 21:12:17.193] [1720] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-03-22 21:12:17.193] [1720] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-23 16:29:14.890] [1790] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-23 16:29:14.906] [1790] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-23 16:29:14.906] [1790] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-23 16:29:14.907] [1790] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-23 16:29:15.109] [1790] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-23 16:29:15.109] [1790] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-23 16:29:15.134] [1790] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 35.655381 milliseconds
+[2026-03-23 16:29:15.134] [1790] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 36.335613 milliseconds
+[2026-03-23 16:29:15.134] [1790] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.306041 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-23 16:29:15.134] [1790] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.314468 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-23 16:29:15.136] [1790] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-23 16:29:15.137] [1790] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-23 16:29:15.137] [1790] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-23 16:29:15.137] [1790] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-23 16:29:15.138] [1790] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-23 16:29:15.138] [1790] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-23 16:29:15.138] [1790] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-23 16:29:15.138] [1790] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-23 16:29:15.138] [1790] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-23 16:29:15.138] [1790] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-23 16:29:15.138] [1790] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-23 16:29:15.138] [1790] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-23 16:29:15.138] [1790] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-23 16:29:15.139] [1790] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-03-23 16:29:15.139] [1790] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-23 16:33:08.666] [1809] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-03-23 16:33:08.667] [1809] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-03-23 16:33:08.667] [1810] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl0yolov8s_320/activation1!
+[2026-03-23 16:33:08.667] [1809] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read0yolov8s_320/activation1 was aborted!
+[2026-03-23 16:33:08.667] [1809] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read0yolov8s_320/activation1 is not running anymore, exiting..
+[2026-03-23 16:33:08.667] [1790] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read0yolov8s_320/activation1 has 0 frames in his Queue on destruction
+[2026-03-23 16:33:08.667] [1810] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl0yolov8s_320/activation1 is not running anymore, exiting..
+[2026-03-23 16:33:08.667] [1790] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl0yolov8s_320/activation1 has 0 frames in his Queue on destruction
+[2026-03-23 16:33:08.667] [1811] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-03-23 16:33:08.667] [1811] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-03-23 16:33:08.667] [1811] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read2yolov8s_320/concat14 was aborted!
+[2026-03-23 16:33:08.667] [1812] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl2yolov8s_320/concat14!
+[2026-03-23 16:33:08.667] [1811] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read2yolov8s_320/concat14 is not running anymore, exiting..
+[2026-03-23 16:33:08.667] [1790] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read2yolov8s_320/concat14 has 0 frames in his Queue on destruction
+[2026-03-23 16:33:08.667] [1812] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl2yolov8s_320/concat14 is not running anymore, exiting..
+[2026-03-23 16:33:08.667] [1790] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl2yolov8s_320/concat14 has 0 frames in his Queue on destruction
+[2026-03-23 16:33:08.668] [1790] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.56119 ms
+[2026-03-23 16:33:08.668] [1790] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.572913 ms
+[2026-03-24 10:00:24.569] [1719] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-24 10:00:24.588] [1719] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-24 10:00:24.588] [1719] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-24 10:00:24.590] [1719] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-24 10:00:24.793] [1719] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-24 10:00:24.793] [1719] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-24 10:00:24.824] [1719] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 43.860556 milliseconds
+[2026-03-24 10:00:24.824] [1719] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 44.587949 milliseconds
+[2026-03-24 10:00:26.619] [1719] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.335131 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 10:00:26.619] [1719] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.363575 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 10:00:26.622] [1719] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-24 10:00:26.624] [1719] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-24 10:00:26.624] [1719] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-24 10:00:26.624] [1719] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-24 10:00:26.625] [1719] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-24 10:00:26.625] [1719] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-24 10:00:26.625] [1719] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 10:00:26.625] [1719] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-24 10:00:26.625] [1719] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 10:00:26.625] [1719] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-24 10:00:26.626] [1719] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-24 10:00:26.626] [1719] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-24 10:00:26.626] [1719] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-24 10:00:26.627] [1719] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-03-24 10:00:26.627] [1719] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-24 10:00:28.930] [1738] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl0yolov8s_320/activation1!
+[2026-03-24 10:00:28.930] [1737] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-03-24 10:00:28.930] [1737] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-03-24 10:00:28.930] [1737] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read0yolov8s_320/activation1 was aborted!
+[2026-03-24 10:00:28.930] [1737] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read0yolov8s_320/activation1 is not running anymore, exiting..
+[2026-03-24 10:00:28.931] [1719] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read0yolov8s_320/activation1 has 0 frames in his Queue on destruction
+[2026-03-24 10:00:28.931] [1738] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl0yolov8s_320/activation1 is not running anymore, exiting..
+[2026-03-24 10:00:28.931] [1719] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl0yolov8s_320/activation1 has 0 frames in his Queue on destruction
+[2026-03-24 10:00:28.931] [1739] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-03-24 10:00:28.931] [1739] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-03-24 10:00:28.931] [1739] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read2yolov8s_320/concat14 was aborted!
+[2026-03-24 10:00:28.931] [1740] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl2yolov8s_320/concat14!
+[2026-03-24 10:00:28.931] [1739] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read2yolov8s_320/concat14 is not running anymore, exiting..
+[2026-03-24 10:00:28.931] [1719] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read2yolov8s_320/concat14 has 0 frames in his Queue on destruction
+[2026-03-24 10:00:28.931] [1740] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl2yolov8s_320/concat14 is not running anymore, exiting..
+[2026-03-24 10:00:28.931] [1719] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl2yolov8s_320/concat14 has 0 frames in his Queue on destruction
+[2026-03-24 10:00:28.931] [1719] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.548835 ms
+[2026-03-24 10:00:28.931] [1719] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.558336 ms
+[2026-03-24 16:11:57.262] [1686] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-24 16:11:57.279] [1686] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-24 16:11:57.279] [1686] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-24 16:11:57.281] [1686] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-24 16:11:57.484] [1686] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-24 16:11:57.484] [1686] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-24 16:11:57.516] [1686] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 43.638916 milliseconds
+[2026-03-24 16:11:57.516] [1686] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 44.396767 milliseconds
+[2026-03-24 16:11:59.302] [1686] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.340584 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:11:59.302] [1686] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.37318 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:11:59.303] [1686] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-24 16:11:59.304] [1686] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-24 16:11:59.304] [1686] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-24 16:11:59.304] [1686] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-24 16:11:59.305] [1686] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-24 16:11:59.305] [1686] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-24 16:11:59.305] [1686] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:11:59.305] [1686] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-24 16:11:59.305] [1686] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:11:59.305] [1686] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-24 16:11:59.305] [1686] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-24 16:11:59.305] [1686] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-24 16:11:59.306] [1686] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-24 16:11:59.306] [1686] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-03-24 16:11:59.307] [1686] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-24 16:12:02.746] [1704] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-03-24 16:12:02.746] [1704] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-03-24 16:12:02.746] [1704] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read0yolov8s_320/activation1 was aborted!
+[2026-03-24 16:12:02.746] [1705] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl0yolov8s_320/activation1!
+[2026-03-24 16:12:02.747] [1704] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read0yolov8s_320/activation1 is not running anymore, exiting..
+[2026-03-24 16:12:02.747] [1686] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read0yolov8s_320/activation1 has 0 frames in his Queue on destruction
+[2026-03-24 16:12:02.747] [1705] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl0yolov8s_320/activation1 is not running anymore, exiting..
+[2026-03-24 16:12:02.747] [1686] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl0yolov8s_320/activation1 has 0 frames in his Queue on destruction
+[2026-03-24 16:12:02.747] [1706] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-03-24 16:12:02.747] [1706] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-03-24 16:12:02.747] [1706] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read2yolov8s_320/concat14 was aborted!
+[2026-03-24 16:12:02.747] [1707] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl2yolov8s_320/concat14!
+[2026-03-24 16:12:02.747] [1706] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read2yolov8s_320/concat14 is not running anymore, exiting..
+[2026-03-24 16:12:02.747] [1686] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read2yolov8s_320/concat14 has 0 frames in his Queue on destruction
+[2026-03-24 16:12:02.747] [1707] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl2yolov8s_320/concat14 is not running anymore, exiting..
+[2026-03-24 16:12:02.747] [1686] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl2yolov8s_320/concat14 has 0 frames in his Queue on destruction
+[2026-03-24 16:12:02.748] [1686] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.549421 ms
+[2026-03-24 16:12:02.748] [1686] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.558978 ms
+[2026-03-24 16:12:28.274] [1841] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-24 16:12:28.285] [1841] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-24 16:12:28.286] [1841] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-24 16:12:28.286] [1841] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-24 16:12:28.296] [1841] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-24 16:12:28.296] [1841] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-24 16:12:28.319] [1841] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 28.833596 milliseconds
+[2026-03-24 16:12:28.319] [1841] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 29.11706 milliseconds
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.314595 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.325745 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-03-24 16:12:28.320] [1841] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-24 16:38:28.414] [27245] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-24 16:38:28.425] [27245] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-24 16:38:28.426] [27245] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-24 16:38:28.426] [27245] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-24 16:38:28.436] [27245] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-24 16:38:28.436] [27245] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-24 16:38:28.459] [27245] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 28.569534 milliseconds
+[2026-03-24 16:38:28.459] [27245] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 28.850035 milliseconds
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.280408 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.289187 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-03-24 16:38:28.460] [27245] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-24 16:38:45.033] [27259] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-03-24 16:38:45.033] [27259] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-03-24 16:38:45.033] [27260] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl0yolov8s_320/activation1!
+[2026-03-24 16:38:45.033] [27259] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read0yolov8s_320/activation1 was aborted!
+[2026-03-24 16:38:45.033] [27259] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read0yolov8s_320/activation1 is not running anymore, exiting..
+[2026-03-24 16:38:45.033] [27245] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read0yolov8s_320/activation1 has 0 frames in his Queue on destruction
+[2026-03-24 16:38:45.033] [27260] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl0yolov8s_320/activation1 is not running anymore, exiting..
+[2026-03-24 16:38:45.033] [27245] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl0yolov8s_320/activation1 has 0 frames in his Queue on destruction
+[2026-03-24 16:38:45.033] [27262] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl2yolov8s_320/concat14!
+[2026-03-24 16:38:45.033] [27261] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-03-24 16:38:45.033] [27261] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-03-24 16:38:45.033] [27261] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read2yolov8s_320/concat14 was aborted!
+[2026-03-24 16:38:45.033] [27261] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read2yolov8s_320/concat14 is not running anymore, exiting..
+[2026-03-24 16:38:45.033] [27245] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read2yolov8s_320/concat14 has 0 frames in his Queue on destruction
+[2026-03-24 16:38:45.033] [27262] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl2yolov8s_320/concat14 is not running anymore, exiting..
+[2026-03-24 16:38:45.033] [27245] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl2yolov8s_320/concat14 has 0 frames in his Queue on destruction
+[2026-03-24 16:38:45.034] [27245] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.576298 ms
+[2026-03-24 16:38:45.034] [27245] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.592391 ms
+[2026-03-24 16:41:37.953] [27813] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-24 16:41:37.965] [27813] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-24 16:41:37.966] [27813] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-24 16:41:37.966] [27813] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-24 16:41:37.976] [27813] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-24 16:41:37.976] [27813] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-24 16:41:37.999] [27813] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 28.601572 milliseconds
+[2026-03-24 16:41:37.999] [27813] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 28.879351 milliseconds
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.318537 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.335927 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-24 16:41:38.000] [27813] [HailoRT] [i[2026-03-24 16:41:42.207] [27831] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-24 16:41:42.217] [27831] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-24 16:41:42.218] [27831] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-24 16:41:42.218] [27831] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-24 16:41:42.232] [27831] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-24 16:41:42.232] [27831] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-24 16:41:42.263] [27831] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 36.86413 milliseconds
+[2026-03-24 16:41:42.263] [27831] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 37.156222 milliseconds
+[2026-03-24 16:41:42.263] [27831] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.325075 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:41:42.263] [27831] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.336315 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-03-24 16:41:42.264] [27831] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-24 16:48:11.046] [1732] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-24 16:48:11.063] [1732] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-24 16:48:11.063] [1732] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-24 16:48:11.065] [1732] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-24 16:48:11.265] [1732] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-24 16:48:11.265] [1732] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-24 16:48:11.289] [1732] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 34.709978 milliseconds
+[2026-03-24 16:48:11.289] [1732] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 35.392787 milliseconds
+[2026-03-24 16:48:11.289] [1732] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.2894 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:48:11.289] [1732] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.298233 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:48:11.291] [1732] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-24 16:48:11.292] [1732] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-24 16:48:11.292] [1732] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-24 16:48:11.292] [1732] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-24 16:48:11.293] [1732] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-24 16:48:11.293] [1732] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-24 16:48:11.293] [1732] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:48:11.293] [1732] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-24 16:48:11.293] [1732] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:48:11.293] [1732] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-24 16:48:11.293] [1732] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-24 16:48:11.293] [1732] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-24 16:48:11.294] [1732] [HailoRT] [info] [queue_elements.cpp:[2026-03-24 16:48:31.015] [1876] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-24 16:48:31.026] [1876] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-24 16:48:31.026] [1876] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-24 16:48:31.026] [1876] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-24 16:48:31.036] [1876] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-24 16:48:31.036] [1876] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-24 16:48:31.059] [1876] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 28.185338 milliseconds
+[2026-03-24 16:48:31.059] [1876] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 28.464637 milliseconds
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.31489 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.324482 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-24 16:48:31.060] [1876] [HailoRT] [info] [queue_elements.cpp[2026-03-24 17:27:01.027] [1731] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-24 17:27:01.045] [1731] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-24 17:27:01.045] [1731] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-24 17:27:01.047] [1731] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-24 17:27:01.247] [1731] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=412160. memory to edge layer usage factor is 1
+[2026-03-24 17:27:01.247] [1731] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-03-24 17:27:01.270] [1731] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 34.203632 milliseconds
+[2026-03-24 17:27:01.270] [1731] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 34.8914 milliseconds
+[2026-03-24 17:27:01.271] [1731] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.290108 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 17:27:01.271] [1731] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8s_320 took 0.299384 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-03-24 17:27:01.273] [1731] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200)
+[2026-03-24 17:27:01.273] [1731] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating yolov8s_320/input_layer1...
+[2026-03-24 17:27:01.273] [1731] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'yolov8s_320/input_layer1': (HwWriteEl3yolov8s_320/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-03-24 17:27:01.273] [1731] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800)
+[2026-03-24 17:27:01.274] [1731] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0yolov8s_320/activation1)
+[2026-03-24 17:27:01.274] [1731] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1))
+[2026-03-24 17:27:01.274] [1731] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 17:27:01.274] [1731] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/activation1...
+[2026-03-24 17:27:01.274] [1731] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/activation1': HW >> (HwReadEl0yolov8s_320/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0yolov8s_320/activation1) >> (PostInferEl0yolov8s_320/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 1)) >> (UserBuffQEl0yolov8s_320/activation1 | timeout: 10s)
+[2026-03-24 17:27:01.274] [1731] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400)
+[2026-03-24 17:27:01.274] [1731] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2yolov8s_320/concat14)
+[2026-03-24 17:27:01.275] [1731] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637)
+[2026-03-24 17:27:01.275] [1731] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)
+[2026-03-24 17:27:01.275] [1731] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating yolov8s_320/concat14...
+[2026-03-24 17:27:01.275] [1731] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'yolov8s_320/concat14': HW >> (HwReadEl2yolov8s_320/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2yolov8s_320/concat14) >> (PostInferEl2yolov8s_320/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -7.05185, limvals_max: 18.637) >> (UserBuffQEl2yolov8s_320/concat14 | timeout: 10s)

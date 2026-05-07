@@ -1,0 +1,18 @@
+[2026-03-22 21:00:48.119] [1849] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-22 21:00:48.138] [1849] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-22 21:00:48.139] [1849] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-22 21:00:48.140] [1849] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-22 21:00:48.142] [1849] [HailoRT] [error] [file_utils.cpp:124] [open] CHECK failed - Failed opening file, path: best_s_320.hef
+[2026-03-22 21:00:48.145] [1849] [HailoRT] [error] [hef.cpp:560] [parse_hef_file] CHECK_SUCCESS failed with status=HAILO_OPEN_FILE_FAILURE(13)
+[2026-03-22 21:00:48.145] [1849] [HailoRT] [error] [hef.cpp:1060] [Impl] Failed parsing HEF file
+[2026-03-22 21:00:48.145] [1849] [HailoRT] [error] [hef.cpp:333] [create] Failed creating HEF
+[2026-03-22 21:00:48.145] [1849] [HailoRT] [error] [hef.cpp:168] [create] CHECK_SUCCESS failed with status=HAILO_OPEN_FILE_FAILURE(13)
+[2026-03-22 21:03:20.535] [3059] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-03-22 21:03:20.545] [3059] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.12.47+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
+[2026-03-22 21:03:20.546] [3059] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-03-22 21:03:20.546] [3059] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-03-22 21:03:20.546] [3059] [HailoRT] [error] [file_utils.cpp:124] [open] CHECK failed - Failed opening file, path: best_s_320.hef
+[2026-03-22 21:03:20.546] [3059] [HailoRT] [error] [hef.cpp:560] [parse_hef_file] CHECK_SUCCESS failed with status=HAILO_OPEN_FILE_FAILURE(13)
+[2026-03-22 21:03:20.546] [3059] [HailoRT] [error] [hef.cpp:1060] [Impl] Failed parsing HEF file
+[2026-03-22 21:03:20.546] [3059] [HailoRT] [error] [hef.cpp:333] [create] Failed creating HEF
+[2026-03-22 21:03:20.546] [3059] [HailoRT] [error] [hef.cpp:168] [create] CHECK_SUCCESS failed with status=HAILO_OPEN_FILE_FAILURE(13)
